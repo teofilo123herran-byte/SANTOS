@@ -38,19 +38,28 @@ Este archivo es la "receta" que sigue la tarea automática de cada semana
    - Todo en español rioplatense, simple y claro.
 ## Pasada por el taller de agentes
 
-Si la sesión tiene disponibles los agentes del taller (skills `investigador`,
-`escritor`, `disenador-grafico` y `critico-jurado`), usarlos en este orden.
-Si alguno no está, hacer ese paso igual aplicando el mismo criterio.
+Si la sesión tiene disponibles los agentes del taller (skills `catequista`,
+`investigador`, `escritor`, `disenador-grafico`, `desarrollador-web` y
+`critico-jurado`), usarlos en este orden. Si alguno no está, hacer ese paso igual
+aplicando el mismo criterio.
 
-- **Investigador (Álvaro)** — en el paso 4: busca y contrasta los datos del santo y
+- **Catequista (Lucía)**: en los pasos 2 y 3: elige el santo (primero uno cuya
+  fiesta caiga esta semana o la siguiente; si no, uno de la categoría con menos
+  figuritas) y arma la ficha de fe: por qué es santo, fiesta, patronazgo e
+  iconografía, separando doctrina, hecho, tradición y leyenda. Si la sesión tiene
+  la conexión **Enciclopedia Católica Wikitólica**, la usa como primera consulta
+  (`search_articles` y `get_article`), siempre confirmando cada dato en otra fuente.
+- **Investigador (Álvaro)**: en el paso 4: busca y contrasta los datos del santo y
   entrega una ficha que separa lo confirmado de lo que es tradición o leyenda.
   Solo lo confirmado se escribe como hecho.
-- **Escritor (Charles)** — en el paso 5: redacta los textos de las slides a partir
+- **Escritor (Charles)**: en el paso 5: redacta los textos de las slides a partir
   de la ficha, en español uruguayo, claro y sin relleno, sin agregar datos nuevos.
-- **Diseñador gráfico (Rafa)** — en el paso 5: elige colores, `corona` y `atributo`
-  de la `ilustracion` según la iconografía tradicional del santo, dentro de las
+- **Diseñador gráfico (Rafa)**: en el paso 5: elige colores, `corona` y `atributo`
+  de la `ilustracion` según la iconografía que pasó Lucía, dentro de las
   opciones que ofrece `js/figurita.js`.
-- **Crítico-jurado (Arturo)** — antes del commit: revisa la entrega completa
+- **Desarrollador web (Nico)**: en el paso 6: suma el santo a `data/santos.js` y
+  prueba el sitio en compu y celular.
+- **Crítico-jurado (Arturo)**: antes del commit: revisa la entrega completa
   (datos contra la ficha, que no haya nada inventado, ortografía, que se vea bien).
   Corregir todo lo que marque como grave antes de publicar.
 
