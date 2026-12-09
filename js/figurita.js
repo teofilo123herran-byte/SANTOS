@@ -6,6 +6,7 @@
     manto     color del manto (capa exterior)
     tunica    color de la túnica (ropa de abajo)
     velo      color del velo o capucha; "" o null = sin velo (se ve pelo)
+    toca      color de la toca que rodea la cara cuando hay velo (por defecto blanco)
     pelo      color del pelo (si no hay velo)
     barba     color de la barba; null = sin barba
     piel      color de la piel
@@ -120,7 +121,8 @@
       `<path d="M78 84 Q78 54 100 52 Q122 54 122 84 Q118 70 100 68 Q82 70 78 84 Z" fill="${il.pelo}"/>`;
     const velo = il.velo ? `
       <path d="M74 120 Q70 60 100 52 Q130 60 126 120 L118 120 Q120 74 100 70 Q80 74 82 120 Z" fill="${il.velo}"/>
-      <path d="M84 84 Q100 74 116 84" fill="none" stroke="#f4efe6" stroke-width="5"/>` : "";
+      <path d="M84 84 Q100 74 116 84" fill="none" stroke="${il.toca || "#f4efe6"}" stroke-width="5"/>
+      <path d="M80 86 Q80 122 100 128 Q120 122 120 86 Q118 110 100 112 Q82 110 80 86 Z" fill="${il.toca || "#f4efe6"}"/>` : "";
     const barba = il.barba ?
       `<path d="M84 90 Q86 116 100 120 Q114 116 116 90 Q108 102 100 102 Q92 102 84 90 Z" fill="${il.barba}"/>` : "";
 
@@ -128,7 +130,7 @@
       <rect x="10" y="226" width="180" height="40" rx="6" fill="#fbf6e9" stroke="#c9a227" stroke-width="2"/>
       <text x="100" y="250" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
         font-size="${santo.nombre.length > 20 ? 12 : 14}" font-weight="700" fill="#2b2118">${santo.nombre}</text>
-      <text x="100" y="261" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#6b5a45">${santo.vida || ""}</text>` : "";
+      <text x="100" y="261" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" fill="#5a4a38">${santo.vida || ""}</text>` : "";
     const numero = o.numero && santo.numero ? `
       <circle cx="172" cy="28" r="15" fill="#fbf6e9" stroke="#c9a227" stroke-width="2"/>
       <text x="172" y="33" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#2b2118">${santo.numero}</text>` : "";
@@ -158,7 +160,7 @@
     <path d="M58 232 Q60 140 100 118 Q140 140 142 232" fill="none" stroke="${oscurecer(il.manto, 0.6)}" stroke-width="1.5"/>
     ${velo}
     <!-- cara -->
-    <rect x="93" y="104" width="14" height="14" fill="${il.piel}"/>
+    ${il.velo ? "" : `<rect x="93" y="104" width="14" height="14" fill="${il.piel}"/>`}
     <ellipse cx="100" cy="88" rx="17" ry="20" fill="${il.piel}"/>
     ${pelo}
     ${barba}

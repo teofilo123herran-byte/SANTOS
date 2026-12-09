@@ -46,7 +46,7 @@ window.ALBUM = {
       entrega: "2026-12-09",
       vida: "1586 – 1617",
       fiesta: "23 de agosto (30 de agosto en Perú y otros países de América)",
-      patrono: "Lima, Perú, América y Filipinas",
+      patrono: "Perú, América y Filipinas",
       lema: "La primera santa de América",
       ilustracion: {
         manto: "#1c1c1c",
@@ -67,53 +67,53 @@ window.ALBUM = {
           tipo: "texto",
           titulo: "¿Quién fue?",
           parrafos: [
-            "Nació en Lima, capital del Virreinato del Perú, el 20 de abril de 1586. La bautizaron con el nombre de Isabel Flores de Oliva. Era hija de Gaspar Flores y María de Oliva, y creció en una familia numerosa.",
-            "En 1597 recibió la confirmación de manos de Santo Toribio de Mogrovejo, arzobispo de Lima, y desde entonces usó el nombre de Rosa.",
-            "Tradición: se cuenta que el apodo nació cuando era bebé, porque una criada vio su cara tan linda que la comparó con una rosa."
+            "Nació en Lima, entonces capital del Virreinato del Perú, el 20 de abril de 1586, y la bautizaron Isabel Flores de Oliva. Su padre, Gaspar Flores, era arcabucero de la guardia del virrey; su madre, María de Oliva, era limeña.",
+            "De niña, en el pueblo de Quives, recibió la confirmación de manos del arzobispo de Lima, Santo Toribio de Mogrovejo. Desde entonces se llamó Rosa.",
+            "Tradición: se cuenta que el apodo venía de antes. De bebé, una criada vio su cara tan linda que la comparó con una rosa."
           ]
         },
         {
           tipo: "texto",
-          titulo: "Una vida de oración",
+          titulo: "Monja sin convento",
           parrafos: [
-            "Desde chica quiso dedicar su vida a Dios. No quiso casarse, a pesar de la insistencia de su familia.",
-            "En 1606, con unos 20 años, tomó el hábito de terciaria dominica: una laica que sigue la espiritualidad de Santo Domingo sin vivir en un convento.",
-            "Vivía casi retirada en una pequeña ermita que se construyó en el huerto de la casa familiar. Rezaba muchas horas, hacía ayunos y penitencias muy duras, y ayudaba a la economía de la casa cosiendo y cultivando flores."
+            "El 10 de agosto de 1606, con 20 años, tomó el hábito de terciaria dominica en la iglesia de Santo Domingo de Lima. Ser terciaria le permitía vestir el hábito de la orden sin dejar la casa de sus padres.",
+            "Hacia 1614 o 1615, con ayuda de su hermano Hernando, levantó una pequeña ermita de adobe en el huerto de la casa, donde se retiraba a rezar."
           ]
         },
         {
           tipo: "texto",
           titulo: "¿Qué hizo?",
           parrafos: [
-            "Además de rezar, se dedicó a cuidar a los más pobres. En una habitación de la casa de sus padres recibía y atendía a enfermos, ancianos y necesitados, sin importar si eran españoles, indígenas o africanos esclavizados.",
-            "Por eso en el Perú se la recuerda como una pionera de la ayuda a los enfermos y de la asistencia social."
+            "La familia pasaba apuros de plata, y Rosa ayudaba: trabajaba en el huerto y bordaba por encargo para otras familias de Lima.",
+            "Al mismo tiempo se dedicó a cuidar a enfermos y a niños, y llevó una vida de oración y penitencia."
           ]
         },
         {
           tipo: "texto",
           titulo: "¿Por qué es santa?",
           parrafos: [
-            "Murió en Lima el 24 de agosto de 1617, con solo 31 años. Ya en vida tenía fama de santidad, y su entierro reunió a una multitud.",
-            "El papa Clemente IX la beatificó en 1668 y el papa Clemente X la canonizó en 1671. Así se convirtió en la primera persona nacida en América declarada santa por la Iglesia.",
-            "Sus restos descansan en la Basílica y Convento de Santo Domingo, en Lima."
+            "Murió en Lima el 24 de agosto de 1617, con 31 años.",
+            "El papa Clemente IX la beatificó en 1668 y Clemente X la canonizó en 1671. Fue la primera persona nacida en América en ser declarada santa.",
+            "Sus restos se veneran en la Basílica de Nuestra Señora del Rosario, conocida como Santo Domingo, en el centro de Lima. Ahí se guarda su cráneo."
           ]
         },
         {
           tipo: "datos",
           titulo: "Fiesta y patronazgo",
           datos: [
-            { etiqueta: "Fiesta", valor: "23 de agosto en el calendario general de la Iglesia. En Perú y en varios países de América se celebra el 30 de agosto (en Perú es feriado nacional)." },
-            { etiqueta: "Patrona de", valor: "Lima, el Perú, toda América y Filipinas. También de la Policía Nacional del Perú." },
-            { etiqueta: "Se la reconoce por", valor: "El hábito blanco y negro de las dominicas y una corona de rosas en la cabeza." }
+            { etiqueta: "Fiesta", valor: "23 de agosto en el calendario general de la Iglesia. En el Perú y en otros países de América se celebra el 30 de agosto; en el Perú es feriado nacional." },
+            { etiqueta: "Patrona de", valor: "El Perú, América y Filipinas. Desde 1989 también es patrona de la Policía Nacional del Perú." },
+            { etiqueta: "Se la reconoce por", valor: "El hábito dominico, blanco y negro, y la corona de rosas en la cabeza." }
           ]
         },
         {
           tipo: "curioso",
-          titulo: "Dato curioso",
+          titulo: "La tormenta de Santa Rosa",
           parrafos: [
-            "En el Río de la Plata, a fines de agosto se habla de “la tormenta de Santa Rosa”: la creencia popular de que cerca del 30 de agosto llega siempre una gran tormenta.",
-            "Tradición: es una creencia popular, no un hecho comprobado. Los meteorólogos explican que no hay datos que muestren que en esa fecha llueva más que en otras; sí coincide con el cambio de estación, cuando las tormentas se vuelven más comunes.",
-            "Tradición: en su santuario de Lima hay un pozo donde, según la costumbre, la gente tira cartas con pedidos a la santa."
+            "En el Río de la Plata, a fines de agosto mucha gente espera “la tormenta de Santa Rosa”.",
+            "Leyenda: en 1615 una flota enemiga amenazaba Lima. Se cuenta que las oraciones de Rosa trajeron un temporal que la dispersó, y desde entonces las tormentas de esos días llevan su nombre.",
+            "La ciencia lo explica de otra manera: a fines de agosto, con la primavera, empieza a entrar más humedad y las tormentas se vuelven más probables. Pero no es fija: según registros que publicó el diario El Observador, entre 2001 y 2011 solo en 2010 llovió más de 50 milímetros en esos días, y en 2006 no hubo tormenta.",
+            "Otra costumbre: en su santuario de Lima hay un pozo donde los fieles tiran cartas con sus pedidos. Hoy también se pueden mandar por el correo peruano."
           ]
         },
         {
@@ -122,9 +122,16 @@ window.ALBUM = {
         }
       ],
       fuentes: [
-        { texto: "ACI Prensa — Santa Rosa de Lima, patrona de Perú, América y Filipinas", url: "https://www.aciprensa.com/noticias/52041/santa-rosa-de-lima-patrona-de-peru-america-y-filipinas" },
-        { texto: "El Peruano — Feriado por Santa Rosa de Lima", url: "https://elperuano.pe/noticia/251330" },
-        { texto: "Primicias — ¿Por qué el 30 de agosto es el Día de Santa Rosa?", url: "https://primicias.ec/sociedad/santa-rosa-lima-celebracion-30agosto-iglesia-catolica-77627" }
+        { texto: "Biografías y Vidas: Santa Rosa de Lima", url: "https://www.biografiasyvidas.com/biografia/r/rosa_de_lima.htm" },
+        { texto: "Universidad Ricardo Palma: Rosa de Lima (PDF)", url: "https://www.urp.edu.pe/pdf/id/14621/n/3-rosa-de-lima-.pdf" },
+        { texto: "Encyclopedia.com: Rose of Lima (1586–1617)", url: "https://encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/rose-lima-1586-1617" },
+        { texto: "ACI Prensa: Santa Rosa de Lima, patrona de Perú, América y Filipinas", url: "https://www.aciprensa.com/noticias/52041/santa-rosa-de-lima-patrona-de-peru-america-y-filipinas" },
+        { texto: "ACI Prensa: así es la tumba de Santa Rosa de Lima en Santo Domingo", url: "https://www.aciprensa.com/noticias/116757/asi-es-la-tumba-de-santa-rosa-de-lima-en-el-convento-de-santo-domingo-en-peru" },
+        { texto: "El Peruano: feriado por Santa Rosa de Lima", url: "https://elperuano.pe/noticia/251330" },
+        { texto: "El Comercio: por qué es patrona de la Policía Nacional del Perú", url: "https://elcomercio.pe/respuestas/por-que-santa-rosa-de-lima-es-considerada-la-patrona-de-la-pnp-esta-es-la-razon-tdpe-noticia/" },
+        { texto: "El Observador: el temporal de Santa Rosa, ¿mito o realidad?", url: "https://www.elobservador.com.uy/nota/el-temporal-de-santa-rosa-mito-o-realidad--201682610180" },
+        { texto: "UBA Ciencia: la tormenta de Santa Rosa", url: "https://www.uba.ar/ubaciencia/noticias/397" },
+        { texto: "RPP: la historia del pozo de los deseos", url: "https://rpp.pe/capital/mundo/santa-rosa-de-lima-cual-es-la-historia-del-pozo-de-los-deseos-ag-noticias-1427768" }
       ]
     }
   ]
