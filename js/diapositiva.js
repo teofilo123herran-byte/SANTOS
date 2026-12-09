@@ -45,12 +45,17 @@
           <ul class="fuentes">${(santo.fuentes || []).map(f =>
             `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.texto)}</a></li>`).join("")}</ul>
           <p class="nota">La ilustración es un dibujo propio hecho por código. Cuando un dato es tradición o leyenda, se aclara.</p>
-          <a class="boton" href="index.html">Volver al álbum</a></div>`;
+          <div class="cierre">
+            ${siguiente ? `<a class="boton" href="santo.html?id=${encodeURIComponent(siguiente.id)}">Siguiente figurita: ${esc(siguiente.nombre)} →</a>` : ""}
+            <a class="boton ${siguiente ? "secundario" : ""}" href="index.html">Volver al álbum</a>
+          </div></div>`;
       default:
         return `<div class="slide-cuerpo"><h2>${esc(sl.titulo)}</h2>${(sl.parrafos || []).map(parrafo).join("")}</div>`;
     }
   }
 
+  const orden = A.santos.slice().sort((a, b) => a.numero - b.numero);
+  const siguiente = orden[orden.indexOf(santo) + 1];
   const slides = santo.slides;
   const puntos = document.getElementById("puntos");
   slides.forEach((s, i) => {
@@ -71,6 +76,7 @@
     [...puntos.children].forEach((b, j) => b.classList.toggle("activo", j === actual));
     document.getElementById("anterior").disabled = actual === 0;
     document.getElementById("siguiente").disabled = actual === slides.length - 1;
+    document.getElementById("avance").style.width = ((actual + 1) / slides.length * 100) + "%";
     history.replaceState(null, "", `?id=${encodeURIComponent(santo.id)}#${actual + 1}`);
   }
 
@@ -81,7 +87,8 @@
     else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); ir(actual - 1); }
     else if (e.key === "Home") ir(0);
     else if (e.key === "End") ir(slides.length - 1);
-    else if (e.key === "Escape") location.href = "index.html";
+    else if (e.key === "Escape" && !document.fullscreenElement) location.href = "index.html";
+    else if (e.key === "f" || e.key === "F") pantalla();
   });
   let x0 = null;
   document.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
@@ -90,6 +97,27 @@
     const dx = e.changedTouches[0].clientX - x0;
     if (Math.abs(dx) > 50) ir(actual + (dx < 0 ? 1 : -1));
     x0 = null;
+  });
+
+  // Compartir y pantalla completa
+  const avisar = t => { const a = document.getElementById("aviso-copiado"); a.textContent = t; a.hidden = false; setTimeout(() => a.hidden = true, 2200); };
+  document.getElementById("compartir").onclick = async () => {
+    const url = location.href.split("#")[0];
+    try {
+      if (navigator.share) await navigator.share({ title: santo.nombre, text: `${santo.nombre} · Álbum de Santos`, url });
+      else { await navigator.clipboard.writeText(url); avisar("Link copiado"); }
+    } catch (e) { /* el usuario canceló */ }
+  };
+  const btnP = document.getElementById("pantalla");
+  function pantalla() {
+    if (!document.fullscreenEnabled) return;
+    if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+  }
+  if (!document.fullscreenEnabled) btnP.hidden = true;
+  btnP.onclick = pantalla;
+  document.addEventListener("fullscreenchange", () => {
+    btnP.textContent = document.fullscreenElement ? "Salir de pantalla completa" : "Pantalla completa";
+    document.body.classList.toggle("proyectando", !!document.fullscreenElement);
   });
 
   ir((parseInt(location.hash.slice(1), 10) || 1) - 1);

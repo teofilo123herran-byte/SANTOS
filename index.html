@@ -15,11 +15,19 @@
       <div class="barra"><span id="barra-relleno"></span></div>
       <p id="progreso-texto"></p>
     </div>
+    <p id="proxima" class="proxima"></p>
   </header>
 
   <section id="ultima" class="ultima" hidden></section>
 
-  <nav id="indice" class="indice" aria-label="Categorías"></nav>
+  <div class="herramientas">
+    <label class="buscador">
+      <span class="lupa" aria-hidden="true">⌕</span>
+      <input id="buscar" type="search" placeholder="Buscá un santo, un país o de qué es patrono" aria-label="Buscar santo" autocomplete="off">
+    </label>
+    <nav id="indice" class="indice" aria-label="Categorías"></nav>
+  </div>
+  <p id="sin-resultados" class="sin-resultados" hidden></p>
 
   <main id="paginas"></main>
 

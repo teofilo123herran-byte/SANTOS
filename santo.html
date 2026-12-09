@@ -7,9 +7,14 @@
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body class="pagina-diapo">
+  <div class="avance" aria-hidden="true"><span id="avance"></span></div>
   <header class="diapo-barra">
-    <a class="volver" href="index.html">← Volver al álbum</a>
+    <a class="volver" href="index.html">← Álbum</a>
     <span id="contador" class="contador"></span>
+    <div class="acciones">
+      <button id="compartir" class="accion" type="button">Compartir</button>
+      <button id="pantalla" class="accion" type="button">Pantalla completa</button>
+    </div>
   </header>
 
   <main class="escenario">
@@ -19,7 +24,8 @@
   </main>
 
   <nav id="puntos" class="puntos" aria-label="Ir a diapositiva"></nav>
-  <p class="ayuda">Usá las flechas del teclado, deslizá con el dedo o tocá los botones.</p>
+  <p class="ayuda">Flechas del teclado, deslizar con el dedo o los botones. <span class="solo-pc">F: pantalla completa · Esc: volver al álbum</span></p>
+  <p id="aviso-copiado" class="copiado" role="status" hidden>Link copiado</p>
 
   <script src="data/santos.js"></script>
   <script src="js/figurita.js"></script>

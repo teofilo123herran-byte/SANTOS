@@ -47,7 +47,7 @@ window.ALBUM = {
       vida: "1586 – 1617",
       fiesta: "23 de agosto (30 de agosto en Perú y otros países de América)",
       patrono: "Perú, América y Filipinas",
-      lema: "La primera santa de América",
+      lema: "La primera santa nacida en América",
       ilustracion: {
         manto: "#1c1c1c",
         tunica: "#f4efe6",
