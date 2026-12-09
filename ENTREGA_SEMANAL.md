@@ -36,6 +36,28 @@ Este archivo es la "receta" que sigue la tarea automática de cada semana
      reconoce), `curioso` (dato curioso), `fuentes`.
    - `fuentes`: los links usados.
    - Todo en español rioplatense, simple y claro.
+## Pasada por el taller de agentes
+
+Si la sesión tiene disponibles los agentes del taller (skills `investigador`,
+`escritor`, `disenador-grafico` y `critico-jurado`), usarlos en este orden.
+Si alguno no está, hacer ese paso igual aplicando el mismo criterio.
+
+- **Investigador (Álvaro)** — en el paso 4: busca y contrasta los datos del santo y
+  entrega una ficha que separa lo confirmado de lo que es tradición o leyenda.
+  Solo lo confirmado se escribe como hecho.
+- **Escritor (Charles)** — en el paso 5: redacta los textos de las slides a partir
+  de la ficha, en español uruguayo, claro y sin relleno, sin agregar datos nuevos.
+- **Diseñador gráfico (Rafa)** — en el paso 5: elige colores, `corona` y `atributo`
+  de la `ilustracion` según la iconografía tradicional del santo, dentro de las
+  opciones que ofrece `js/figurita.js`.
+- **Crítico-jurado (Arturo)** — antes del commit: revisa la entrega completa
+  (datos contra la ficha, que no haya nada inventado, ortografía, que se vea bien).
+  Corregir todo lo que marque como grave antes de publicar.
+
+En el resumen final, decir qué agentes se usaron y si Arturo marcó algo.
+
+## Antes de publicar
+
 6. Comprobar que el sitio sigue funcionando: abrir `index.html` y
    `santo.html?id=<id-nuevo>` en un navegador (por ejemplo con Playwright) y
    revisar que no haya errores y que la figurita se vea bien.
