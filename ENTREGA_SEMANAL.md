@@ -1,0 +1,48 @@
+# Instrucciones para la entrega semanal
+
+Este archivo es la "receta" que sigue la tarea automática de cada semana
+(o cualquier persona que quiera sumar un santo a mano).
+
+## Pasos
+
+1. Trabajar sobre la rama `main` del repositorio `teofilo123herran-byte/SANTOS`.
+   - Si `main` todavía no tiene el archivo `data/santos.js`, primero traer el
+     sitio desde la rama `claude/intelligent-pascal-nwqnb7`
+     (`git merge origin/claude/intelligent-pascal-nwqnb7`).
+2. Abrir `data/santos.js` y mirar qué santos ya están (campo `id`) para **no repetir**.
+3. Elegir un santo o santa nuevo, canonizado por la Iglesia Católica.
+   - Ir rotando categorías: preferir una categoría que tenga menos figuritas.
+   - Si la categoría ya llenó sus casilleros, se agregan casilleros solos; no pasa nada.
+   - Elegir santos sobre los que haya información confiable.
+4. **Verificar los datos en internet** antes de escribir: fechas de nacimiento y
+   muerte, fiesta litúrgica, beatificación/canonización, patronazgos.
+   Usar al menos dos fuentes serias (por ejemplo vatican.va, ACI Prensa,
+   Enciclopedia Católica, Britannica, diócesis, órdenes religiosas).
+   - **No inventar nada.** Si un dato es tradición o leyenda, el párrafo tiene que
+     empezar con `Tradición:` o `Leyenda:` (el sitio lo muestra resaltado).
+   - Si un dato no se pudo confirmar, no ponerlo.
+5. Agregar al final de la lista `santos` un bloque nuevo copiando la forma del
+   primer santo (Santa Rosa de Lima):
+   - `numero`: el número más alto que haya + 1.
+   - `entrega`: la fecha de hoy (AAAA-MM-DD).
+   - `categoria`: uno de los `id` de `categorias`.
+   - `ilustracion`: elegir colores y símbolos que representen al santo
+     (opciones en `js/figurita.js`: `corona` y `atributo`). Por ejemplo:
+     San Pedro → `atributo: "llaves"`, mártir → `"palma"`, doctor → `"libro"`,
+     papa → `corona: "tiara"`, obispo → `corona: "mitra"` y `atributo: "baculo"`.
+     Para varones con barba, usar `barba` con un color; para religiosas, `velo`.
+   - `slides`: entre 5 y 8, en este orden: `portada`, "¿Quién fue?",
+     "¿Qué hizo?", "¿Por qué es santo?", `datos` (fiesta, patrono, cómo se lo
+     reconoce), `curioso` (dato curioso), `fuentes`.
+   - `fuentes`: los links usados.
+   - Todo en español rioplatense, simple y claro.
+6. Comprobar que el sitio sigue funcionando: abrir `index.html` y
+   `santo.html?id=<id-nuevo>` en un navegador (por ejemplo con Playwright) y
+   revisar que no haya errores y que la figurita se vea bien.
+7. Hacer commit en `main` con el mensaje `Entrega semanal: <nombre del santo>`
+   y hacer push a `origin main`.
+8. Dejar un resumen corto en español con:
+   - el santo elegido y su categoría,
+   - 2 o 3 líneas de quién fue,
+   - el link a la diapositiva:
+     `https://teofilo123herran-byte.github.io/SANTOS/santo.html?id=<id>`

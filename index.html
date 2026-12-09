@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Álbum de Santos</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="pagina-album">
+  <header class="tapa">
+    <p class="tapa-chico">Colección de figuritas</p>
+    <h1 id="titulo">Álbum de Santos</h1>
+    <p id="subtitulo" class="tapa-sub"></p>
+    <div class="progreso" aria-live="polite">
+      <div class="barra"><span id="barra-relleno"></span></div>
+      <p id="progreso-texto"></p>
+    </div>
+  </header>
+
+  <section id="ultima" class="ultima" hidden></section>
+
+  <nav id="indice" class="indice" aria-label="Categorías"></nav>
+
+  <main id="paginas"></main>
+
+  <footer class="pie">
+    <p>Ilustraciones dibujadas por código, sin imágenes con derechos de autor. Tocá una figurita para ver su historia.</p>
+  </footer>
+
+  <script src="data/santos.js"></script>
+  <script src="js/figurita.js"></script>
+  <script src="js/album.js"></script>
+</body>
+</html>

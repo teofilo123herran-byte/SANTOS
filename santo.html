@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Santo · Álbum de Santos</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="pagina-diapo">
+  <header class="diapo-barra">
+    <a class="volver" href="index.html">← Volver al álbum</a>
+    <span id="contador" class="contador"></span>
+  </header>
+
+  <main class="escenario">
+    <button id="anterior" class="flecha izq" aria-label="Diapositiva anterior">‹</button>
+    <article id="slide" class="slide" aria-live="polite"></article>
+    <button id="siguiente" class="flecha der" aria-label="Diapositiva siguiente">›</button>
+  </main>
+
+  <nav id="puntos" class="puntos" aria-label="Ir a diapositiva"></nav>
+  <p class="ayuda">Usá las flechas del teclado, deslizá con el dedo o tocá los botones.</p>
+
+  <script src="data/santos.js"></script>
+  <script src="js/figurita.js"></script>
+  <script src="js/diapositiva.js"></script>
+</body>
+</html>
