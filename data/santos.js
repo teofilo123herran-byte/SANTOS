@@ -78,7 +78,7 @@ window.ALBUM = {
         {
           tipo: "texto",
           titulo: "¿Quién fue?",
-          imagen: { dibujo: "ciudad", datos: ["Lima", "1586"], pie: "Lima, capital del Virreinato del Perú, donde nació" },
+          imagen: { foto: "img/santos/lima-plaza-mayor-1680.jpg", alt: "Pintura antigua de la Plaza Mayor de Lima, llena de gente, carruajes y puestos, con la catedral al fondo", pie: "La Plaza Mayor de Lima en 1680, unos años después de la vida de Rosa.", credito: "Pintura anónima, 1680. Dominio público." },
           parrafos: [
             "Nació en Lima, entonces capital del Virreinato del Perú, el 20 de abril de 1586, y la bautizaron Isabel Flores de Oliva. Su padre, Gaspar Flores, era arcabucero de la guardia del virrey; su madre, María de Oliva, era limeña.",
             "De niña, en el pueblo de Quives, recibió la confirmación de manos del arzobispo de Lima, Santo Toribio de Mogrovejo. Desde entonces se llamó Rosa.",
@@ -116,7 +116,7 @@ window.ALBUM = {
         {
           tipo: "datos",
           titulo: "Fiesta y patronazgo",
-          imagen: { foto: "img/santos/santa-rosa-de-lima-coello.jpg", pie: "Claudio Coello, Santa Rosa de Lima (hacia 1685). Museo del Prado, Madrid. Dominio público, vía Wikimedia Commons.", url: "https://commons.wikimedia.org/wiki/File:Sta_Rosa_de_Lima_por_Claudio_Coello.jpg", alt: "Pintura de Santa Rosa con hábito dominico blanco y negro; el Niño Jesús le acerca una corona de rosas" },
+          imagen: { foto: "img/santos/santa-rosa-de-lima-coello.jpg", pie: "Así la pintó Claudio Coello hacia 1685: hábito dominico y corona de rosas.", credito: "Claudio Coello, Santa Rosa de Lima. Museo del Prado, Madrid. Dominio público, vía Wikimedia Commons.", url: "https://commons.wikimedia.org/wiki/File:Sta_Rosa_de_Lima_por_Claudio_Coello.jpg", alt: "Pintura de Santa Rosa con hábito dominico blanco y negro; el Niño Jesús le acerca una corona de rosas" },
           datos: [
             { etiqueta: "Fiesta", valor: "23 de agosto en el calendario general de la Iglesia. En el Perú y en otros países de América se celebra el 30 de agosto; en el Perú es feriado nacional." },
             { etiqueta: "Patrona de", valor: "El Perú, América y Filipinas. Desde 1989 también es patrona de la Policía Nacional del Perú." },
