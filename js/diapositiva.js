@@ -22,8 +22,12 @@
   };
 
   const figura = sl => {
-    const svg = sl.imagen && window.Vinetas ? Vinetas.dibujar(sl.imagen, cat.color) : "";
-    return svg ? `<figure class="vineta">${svg}${sl.imagen.pie ? `<figcaption>${esc(sl.imagen.pie)}</figcaption>` : ""}</figure>` : "";
+    const im = sl.imagen;
+    if (!im) return "";
+    const pie = im.pie ? `<figcaption>${esc(im.pie)}${im.url ? ` <a href="${esc(im.url)}" target="_blank" rel="noopener">Ver original</a>` : ""}</figcaption>` : "";
+    if (im.foto) return `<figure class="vineta pintura"><img src="${esc(im.foto)}" alt="${esc(im.alt || im.pie || "")}" loading="lazy">${pie}</figure>`;
+    const svg = window.Vinetas ? Vinetas.dibujar(im, cat.color) : "";
+    return svg ? `<figure class="vineta">${svg}${pie}</figure>` : "";
   };
   const conImagen = (sl, html) => {
     const f = figura(sl);

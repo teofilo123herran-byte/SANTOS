@@ -23,6 +23,10 @@
   Cada slide (menos portada y fuentes) puede llevar un dibujo propio:
     imagen: { dibujo: "ermita", pie: "texto corto debajo del dibujo" }
   Los dibujos disponibles y sus opciones están en js/vinetas.js.
+  O una pintura de DOMINIO PÚBLICO guardada en img/santos/:
+    imagen: { foto: "img/santos/archivo.jpg", alt: "qué se ve",
+              pie: "Autor, Título (año). Museo. Dominio público, vía Wikimedia Commons.",
+              url: "link a la página de la imagen en Wikimedia Commons" }
   Un párrafo que empieza con "Tradición:" o "Leyenda:" se muestra resaltado
   para que quede claro que no es un hecho comprobado.
 */
@@ -107,7 +111,7 @@ window.ALBUM = {
         {
           tipo: "datos",
           titulo: "Fiesta y patronazgo",
-          imagen: { dibujo: "calendario", datos: ["23|AGO", "30|AGO"], pie: "23 de agosto en el calendario general; 30 de agosto en el Perú y otros países de América" },
+          imagen: { foto: "img/santos/santa-rosa-de-lima-coello.jpg", pie: "Claudio Coello, Santa Rosa de Lima (hacia 1685). Museo del Prado, Madrid. Dominio público, vía Wikimedia Commons.", url: "https://commons.wikimedia.org/wiki/File:Sta_Rosa_de_Lima_por_Claudio_Coello.jpg", alt: "Pintura de Santa Rosa con hábito dominico blanco y negro; el Niño Jesús le acerca una corona de rosas" },
           datos: [
             { etiqueta: "Fiesta", valor: "23 de agosto en el calendario general de la Iglesia. En el Perú y en otros países de América se celebra el 30 de agosto; en el Perú es feriado nacional." },
             { etiqueta: "Patrona de", valor: "El Perú, América y Filipinas. Desde 1989 también es patrona de la Policía Nacional del Perú." },
@@ -131,6 +135,8 @@ window.ALBUM = {
         }
       ],
       fuentes: [
+        { texto: "Museo del Prado: Santa Rosa de Lima, de Claudio Coello", url: "https://www.museodelprado.es/en/the-collection/art-work/saint-rose-of-lima/5324cb93-cfa1-404c-a306-b4aed80a7b7f" },
+        { texto: "Wikimedia Commons: imagen de la pintura de Claudio Coello (dominio público)", url: "https://commons.wikimedia.org/wiki/File:Sta_Rosa_de_Lima_por_Claudio_Coello.jpg" },
         { texto: "Biografías y Vidas: Santa Rosa de Lima", url: "https://www.biografiasyvidas.com/biografia/r/rosa_de_lima.htm" },
         { texto: "Universidad Ricardo Palma: Rosa de Lima (PDF)", url: "https://www.urp.edu.pe/pdf/id/14621/n/3-rosa-de-lima-.pdf" },
         { texto: "Encyclopedia.com: Rose of Lima (1586–1617)", url: "https://encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/rose-lima-1586-1617" },

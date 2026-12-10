@@ -38,6 +38,13 @@ Este archivo es la "receta" que sigue la tarea automática de cada semana
      `js/vinetas.js` que acompañe lo que cuenta esa slide, con un `pie` corto y fiel
      a los hechos. Ejemplo: `imagen: { dibujo: "calendario", datos: ["23|AGO"], pie: "Su fiesta" }`.
      Si ningún dibujo encaja, mejor dejar la slide sin imagen que poner uno que confunda.
+   - Opcional: en UNA slide (idealmente la de `datos`, donde dice cómo se lo reconoce)
+     una pintura antigua de Wikimedia Commons, solo si su página dice dominio público
+     (por ejemplo PD-Art y el pintor murió hace más de 100 años). Bajala de
+     upload.wikimedia.org, achicala a unos 900 px del lado más largo y guardala en
+     `img/santos/<id>-<pintor>.jpg`. Usá `imagen: { foto, alt, pie, url }` con autor,
+     título, año, museo y "Dominio público, vía Wikimedia Commons" en el pie, y sumá
+     el link de Commons a `fuentes`. Si hay cualquier duda sobre la licencia, no la uses.
    - `fuentes`: los links usados.
    - Todo en español rioplatense, simple y claro.
 ## Pasada por el taller de agentes
