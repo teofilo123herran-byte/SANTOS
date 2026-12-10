@@ -97,7 +97,7 @@ window.ALBUM = {
         {
           tipo: "texto",
           titulo: "¿Qué hizo?",
-          imagen: { dibujo: "bordado", pie: "Bordaba por encargo para ayudar a su familia" },
+          imagen: { foto: "img/santos/bordado-espanol-siglo-xvii-met.jpg", alt: "Bordado antiguo de flores con hilos de oro y plata sobre seda bordó", pie: "Un bordado español del siglo XVII, de la época en que Rosa bordaba por encargo. No es obra suya.", credito: "Panel bordado, España, siglo XVII. Museo Metropolitan de Nueva York. Uso libre (CC0), vía Wikimedia Commons.", url: "https://commons.wikimedia.org/wiki/File:Panel_MET_DP2507.jpg" },
           parrafos: [
             "La familia pasaba apuros de plata, y Rosa ayudaba: trabajaba en el huerto y bordaba por encargo para otras familias de Lima.",
             "Al mismo tiempo se dedicó a cuidar a enfermos y a niños, y llevó una vida de oración y penitencia."
