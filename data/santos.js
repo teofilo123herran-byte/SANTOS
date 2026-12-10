@@ -20,6 +20,9 @@
     fuentes     de dónde salen los datos
 
   Tipos de slide: "portada", "texto", "datos", "curioso", "fuentes".
+  Cada slide (menos portada y fuentes) puede llevar un dibujo propio:
+    imagen: { dibujo: "ermita", pie: "texto corto debajo del dibujo" }
+  Los dibujos disponibles y sus opciones están en js/vinetas.js.
   Un párrafo que empieza con "Tradición:" o "Leyenda:" se muestra resaltado
   para que quede claro que no es un hecho comprobado.
 */
@@ -66,6 +69,7 @@ window.ALBUM = {
         {
           tipo: "texto",
           titulo: "¿Quién fue?",
+          imagen: { dibujo: "ciudad", datos: ["Lima", "1586"], pie: "Lima, capital del Virreinato del Perú, donde nació" },
           parrafos: [
             "Nació en Lima, entonces capital del Virreinato del Perú, el 20 de abril de 1586, y la bautizaron Isabel Flores de Oliva. Su padre, Gaspar Flores, era arcabucero de la guardia del virrey; su madre, María de Oliva, era limeña.",
             "De niña, en el pueblo de Quives, recibió la confirmación de manos del arzobispo de Lima, Santo Toribio de Mogrovejo. Desde entonces se llamó Rosa.",
@@ -75,6 +79,7 @@ window.ALBUM = {
         {
           tipo: "texto",
           titulo: "Monja sin convento",
+          imagen: { dibujo: "ermita", pie: "La ermita de adobe que levantó en el huerto de su casa" },
           parrafos: [
             "El 10 de agosto de 1606, con 20 años, tomó el hábito de terciaria dominica en la iglesia de Santo Domingo de Lima. Ser terciaria le permitía vestir el hábito de la orden sin dejar la casa de sus padres.",
             "Hacia 1614 o 1615, con ayuda de su hermano Hernando, levantó una pequeña ermita de adobe en el huerto de la casa, donde se retiraba a rezar."
@@ -83,6 +88,7 @@ window.ALBUM = {
         {
           tipo: "texto",
           titulo: "¿Qué hizo?",
+          imagen: { dibujo: "bordado", pie: "Bordaba por encargo para ayudar a su familia" },
           parrafos: [
             "La familia pasaba apuros de plata, y Rosa ayudaba: trabajaba en el huerto y bordaba por encargo para otras familias de Lima.",
             "Al mismo tiempo se dedicó a cuidar a enfermos y a niños, y llevó una vida de oración y penitencia."
@@ -91,6 +97,7 @@ window.ALBUM = {
         {
           tipo: "texto",
           titulo: "¿Por qué es santa?",
+          imagen: { dibujo: "linea", datos: ["1586|Nace", "1617|Muere", "1668|Beata", "1671|Santa"], pie: "De su nacimiento a la canonización" },
           parrafos: [
             "Murió en Lima el 24 de agosto de 1617, con 31 años.",
             "El papa Clemente IX la beatificó en 1668 y Clemente X la canonizó en 1671. Fue la primera persona nacida en América en ser declarada santa.",
@@ -100,6 +107,7 @@ window.ALBUM = {
         {
           tipo: "datos",
           titulo: "Fiesta y patronazgo",
+          imagen: { dibujo: "calendario", datos: ["23|AGO", "30|AGO"], pie: "23 de agosto en el calendario general; 30 de agosto en el Perú y otros países de América" },
           datos: [
             { etiqueta: "Fiesta", valor: "23 de agosto en el calendario general de la Iglesia. En el Perú y en otros países de América se celebra el 30 de agosto; en el Perú es feriado nacional." },
             { etiqueta: "Patrona de", valor: "El Perú, América y Filipinas. Desde 1989 también es patrona de la Policía Nacional del Perú." },
@@ -109,6 +117,7 @@ window.ALBUM = {
         {
           tipo: "curioso",
           titulo: "La tormenta de Santa Rosa",
+          imagen: { dibujo: "tormenta", pie: "Las tormentas de fin de agosto llevan su nombre" },
           parrafos: [
             "En el Río de la Plata, a fines de agosto mucha gente espera “la tormenta de Santa Rosa”.",
             "Leyenda: en 1615 una flota enemiga amenazaba Lima. Se cuenta que las oraciones de Rosa trajeron un temporal que la dispersó, y desde entonces las tormentas de esos días llevan su nombre.",

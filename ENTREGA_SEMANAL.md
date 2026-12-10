@@ -34,6 +34,10 @@ Este archivo es la "receta" que sigue la tarea automática de cada semana
    - `slides`: entre 5 y 8, en este orden: `portada`, "¿Quién fue?",
      "¿Qué hizo?", "¿Por qué es santo?", `datos` (fiesta, patrono, cómo se lo
      reconoce), `curioso` (dato curioso), `fuentes`.
+   - `imagen` en cada slide (menos portada y fuentes): un dibujo propio de
+     `js/vinetas.js` que acompañe lo que cuenta esa slide, con un `pie` corto y fiel
+     a los hechos. Ejemplo: `imagen: { dibujo: "calendario", datos: ["23|AGO"], pie: "Su fiesta" }`.
+     Si ningún dibujo encaja, mejor dejar la slide sin imagen que poner uno que confunda.
    - `fuentes`: los links usados.
    - Todo en español rioplatense, simple y claro.
 ## Pasada por el taller de agentes
@@ -56,7 +60,7 @@ aplicando el mismo criterio.
   de la ficha, en español uruguayo, claro y sin relleno, sin agregar datos nuevos.
 - **Diseñador gráfico (Rafa)**: en el paso 5: elige colores, `corona` y `atributo`
   de la `ilustracion` según la iconografía que pasó Lucía, dentro de las
-  opciones que ofrece `js/figurita.js`.
+  opciones que ofrece `js/figurita.js`, y elige el dibujo de `js/vinetas.js` para cada slide.
 - **Desarrollador web (Nico)**: en el paso 6: suma el santo a `data/santos.js` y
   prueba el sitio en compu y celular.
 - **Crítico-jurado (Arturo)**: antes del commit: revisa la entrega completa

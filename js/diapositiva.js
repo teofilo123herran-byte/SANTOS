@@ -21,6 +21,15 @@
     return `<p>${esc(p)}</p>`;
   };
 
+  const figura = sl => {
+    const svg = sl.imagen && window.Vinetas ? Vinetas.dibujar(sl.imagen, cat.color) : "";
+    return svg ? `<figure class="vineta">${svg}${sl.imagen.pie ? `<figcaption>${esc(sl.imagen.pie)}</figcaption>` : ""}</figure>` : "";
+  };
+  const conImagen = (sl, html) => {
+    const f = figura(sl);
+    return f ? `<div class="con-imagen">${html}${f}</div>` : html;
+  };
+
   function render(sl) {
     switch (sl.tipo) {
       case "portada":
@@ -34,23 +43,23 @@
             <p class="fiesta-mini">Fiesta: ${esc(santo.fiesta || "")}</p>
           </div></div>`;
       case "datos":
-        return `<div class="slide-cuerpo"><h2>${esc(sl.titulo)}</h2><dl class="datos">
+        return `<div class="slide-cuerpo">${conImagen(sl, `<div><h2>${esc(sl.titulo)}</h2><dl class="datos">
           ${(sl.datos || []).map(d => `<div><dt>${esc(d.etiqueta)}</dt><dd>${esc(d.valor)}</dd></div>`).join("")}
-          </dl></div>`;
+          </dl></div>`)}</div>`;
       case "curioso":
-        return `<div class="slide-cuerpo curioso"><p class="estrella">✦</p><h2>${esc(sl.titulo)}</h2>
-          ${(sl.parrafos || []).map(parrafo).join("")}</div>`;
+        return `<div class="slide-cuerpo curioso">${conImagen(sl, `<div><p class="estrella">✦</p><h2>${esc(sl.titulo)}</h2>
+          ${(sl.parrafos || []).map(parrafo).join("")}</div>`)}</div>`;
       case "fuentes":
         return `<div class="slide-cuerpo"><h2>${esc(sl.titulo || "Fuentes")}</h2>
           <ul class="fuentes">${(santo.fuentes || []).map(f =>
             `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.texto)}</a></li>`).join("")}</ul>
-          <p class="nota">La ilustración es un dibujo propio hecho por código. Cuando un dato es tradición o leyenda, se aclara.</p>
+          <p class="nota">La figurita y los dibujos son propios, hechos por código. Cuando un dato es tradición o leyenda, se aclara.</p>
           <div class="cierre">
             ${siguiente ? `<a class="boton" href="santo.html?id=${encodeURIComponent(siguiente.id)}">Siguiente figurita: ${esc(siguiente.nombre)} →</a>` : ""}
             <a class="boton ${siguiente ? "secundario" : ""}" href="index.html">Volver al álbum</a>
           </div></div>`;
       default:
-        return `<div class="slide-cuerpo"><h2>${esc(sl.titulo)}</h2>${(sl.parrafos || []).map(parrafo).join("")}</div>`;
+        return `<div class="slide-cuerpo">${conImagen(sl, `<div><h2>${esc(sl.titulo)}</h2>${(sl.parrafos || []).map(parrafo).join("")}</div>`)}</div>`;
     }
   }
 
