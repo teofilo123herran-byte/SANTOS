@@ -88,7 +88,7 @@ window.ALBUM = {
         {
           tipo: "texto",
           titulo: "Monja sin convento",
-          imagen: { dibujo: "ermita", pie: "La ermita de adobe que levantó en el huerto de su casa" },
+          imagen: { foto: "img/santos/santa-rosa-ermita.jpg", alt: "Pequeña ermita de adobe protegida bajo un techo de vidrio, en el patio del santuario", pie: "La ermita que levantó en el huerto, hoy protegida en el Santuario de Santa Rosa, en Lima.", credito: "Foto propia del álbum." },
           parrafos: [
             "El 10 de agosto de 1606, con 20 años, tomó el hábito de terciaria dominica en la iglesia de Santo Domingo de Lima. Ser terciaria le permitía vestir el hábito de la orden sin dejar la casa de sus padres.",
             "Hacia 1614 o 1615, con ayuda de su hermano Hernando, levantó una pequeña ermita de adobe en el huerto de la casa, donde se retiraba a rezar."
@@ -106,7 +106,7 @@ window.ALBUM = {
         {
           tipo: "texto",
           titulo: "¿Por qué es santa?",
-          imagen: { dibujo: "linea", datos: ["1586|Nace", "1617|Muere", "1668|Beata", "1671|Santa"], pie: "De su nacimiento a la canonización" },
+          imagen: { foto: "img/santos/lima-santo-domingo.jpg", alt: "Torre alta y decorada de la Basílica de Santo Domingo en el centro de Lima", pie: "Basílica de Santo Domingo, en Lima, donde se veneran sus restos.", credito: "Foto propia del álbum." },
           parrafos: [
             "Murió en Lima el 24 de agosto de 1617, con 31 años.",
             "El papa Clemente IX la beatificó en 1668 y Clemente X la canonizó en 1671. Fue la primera persona nacida en América en ser declarada santa.",
@@ -126,7 +126,7 @@ window.ALBUM = {
         {
           tipo: "curioso",
           titulo: "La tormenta de Santa Rosa",
-          imagen: { dibujo: "tormenta", pie: "Las tormentas de fin de agosto llevan su nombre" },
+          imagen: { foto: "img/santos/santa-rosa-pozo.jpg", alt: "Pozo de piedra con reja, cintas y papelitos de pedidos, y un cartel que dice Pozo de los Deseos de Santa Rosa de Lima", pie: "El pozo de los deseos, donde los fieles dejan sus pedidos.", credito: "Foto propia del álbum." },
           parrafos: [
             "En el Río de la Plata, a fines de agosto mucha gente espera “la tormenta de Santa Rosa”.",
             "Leyenda: en 1615 una flota enemiga amenazaba Lima. Se cuenta que las oraciones de Rosa trajeron un temporal que la dispersó, y desde entonces las tormentas de esos días llevan su nombre.",
