@@ -24,7 +24,8 @@
   const figura = sl => {
     const im = sl.imagen;
     if (!im) return "";
-    const pie = im.pie ? `<figcaption>${esc(im.pie)}${im.url ? ` <a href="${esc(im.url)}" target="_blank" rel="noopener">Ver original</a>` : ""}</figcaption>` : "";
+    const credito = im.credito ? `<small class="credito">${esc(im.credito)}${im.url ? ` · <a href="${esc(im.url)}" target="_blank" rel="noopener">Ver original</a>` : ""}</small>` : (im.url ? ` <a href="${esc(im.url)}" target="_blank" rel="noopener">Ver original</a>` : "");
+    const pie = (im.pie || credito) ? `<figcaption>${esc(im.pie || "")}${credito}</figcaption>` : "";
     if (im.foto) return `<figure class="vineta pintura"><img src="${esc(im.foto)}" alt="${esc(im.alt || im.pie || "")}" onerror="this.closest('figure').classList.add('sin-foto')">${pie}</figure>`;
     const svg = window.Vinetas ? Vinetas.dibujar(im, cat.color) : "";
     return svg ? `<figure class="vineta">${svg}${pie}</figure>` : "";
