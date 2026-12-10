@@ -179,8 +179,44 @@
     }
   };
 
+  /* Adornos: detalles que decoran todas las slides de un santo (campo "adorno").
+     rosas | lirios | estrellas | palmas | ninguno */
+  const flor = {
+    rosas: (x, y, s, i) => rosa(x, y, s, i % 3 === 1 ? "#e0698a" : ROJO),
+    lirios: (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q-8 -10 -3 -18 Q0 -10 0 0Z M0 0 Q8 -10 3 -18 Q0 -10 0 0Z M0 0 Q-2 -14 0 -22 Q2 -14 0 0Z" fill="#fffdf6" stroke="#c9b98f" stroke-width="1"/><circle r="2" fill="${ORO}"/></g>`,
+    estrellas: (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -9 L2.6 -2.8 L9 -2.8 L3.8 1.2 L5.8 8 L0 4 L-5.8 8 L-3.8 1.2 L-9 -2.8 L-2.6 -2.8Z" fill="${ORO}"/>`,
+    palmas: (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q6 -14 2 -28" stroke="${VERDE}" stroke-width="2" fill="none"/>${[0, 1, 2, 3].map(k => hoja(1 + k, -6 - k * 6, -150 + k * 10, .5) + hoja(2 + k, -6 - k * 6, -30 - k * 10, .5)).join("")}</g>`
+  };
+  function ramo(tipo, conHojas) {
+    const f = flor[tipo]; if (!f) return "";
+    const pts = [[18, 18, 1.7], [44, 12, 1.2], [14, 46, 1.2], [66, 10, .8], [10, 72, .8], [38, 36, 1]];
+    let h = conHojas && tipo !== "estrellas" ? hoja(30, 26, 20, 1.3) + hoja(24, 30, 80, 1.1) + hoja(52, 22, -10, .9) + hoja(20, 56, 100, .9) : "";
+    return h + pts.map(([x, y, sc], i) => f(x, y, sc, i)).join("");
+  }
+
   window.Vinetas = {
     disponibles: Object.keys(D),
+    adorno(tipo) {
+      if (!flor[tipo]) return "";
+      const svg = (cls) => `<svg class="adorno ${cls}" viewBox="0 0 90 90" aria-hidden="true">${ramo(tipo, true)}</svg>`;
+      return svg("esq-a") + svg("esq-b");
+    },
+    separador(tipo) {
+      const f = flor[tipo]; if (!f) return "";
+      return `<svg class="separador" viewBox="0 0 160 16" aria-hidden="true"><path d="M0 8 H64 M96 8 H160" stroke="${ORO}" stroke-width="1.2"/>${f(80, 8, .9, 0)}${f(68, 8, .5, 1)}${f(92, 8, .5, 1)}</svg>`;
+    },
+    petalos(tipo) {
+      if (tipo !== "rosas") return "";
+      let h = ""; for (let i = 0; i < 10; i++) h += `<i style="--x:${(i * 37) % 100}%;--d:${6 + (i * 7) % 6}s;--r:${(i * 53) % 360}deg;animation-delay:-${(i * 1.3).toFixed(1)}s"></i>`;
+      return `<div class="petalos" aria-hidden="true">${h}</div>`;
+    },
+    icono(tipo) {
+      const t = String(tipo || "").toLowerCase();
+      const g = t.startsWith("libro") ? `<path d="M6 10 Q16 6 24 10 V38 Q16 34 6 38Z M42 10 Q32 6 24 10 V38 Q32 34 42 38Z" fill="#fffdf6" stroke="${TINTA}" stroke-width="2"/>`
+        : t.startsWith("pel") ? `<rect x="6" y="16" width="36" height="24" rx="3" fill="${TINTA}"/><path d="M6 10 L42 4 L43 10 L7 16Z" fill="${TINTA}"/><path d="M12 9 l5 6 M22 7 l5 6 M32 6 l5 6" stroke="#fff" stroke-width="2"/>`
+        : `<rect x="4" y="12" width="30" height="24" rx="4" fill="${TINTA}"/><path d="M34 20 L44 14 V34 L34 28Z" fill="${TINTA}"/><circle cx="14" cy="24" r="5" fill="#fff" opacity=".4"/>`;
+      return `<svg viewBox="0 0 48 48" aria-hidden="true">${g}</svg>`;
+    },
     dibujar(img, color) {
       const f = D[img && img.dibujo];
       if (!f) return "";

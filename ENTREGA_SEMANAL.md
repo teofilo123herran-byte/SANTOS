@@ -31,9 +31,14 @@ Este archivo es la "receta" que sigue la tarea automática de cada semana
      San Pedro → `atributo: "llaves"`, mártir → `"palma"`, doctor → `"libro"`,
      papa → `corona: "tiara"`, obispo → `corona: "mitra"` y `atributo: "baculo"`.
      Para varones con barba, usar `barba` con un color; para religiosas, `velo`.
-   - `slides`: entre 5 y 8, en este orden: `portada`, "¿Quién fue?",
+   - `slides`: entre 5 y 9, en este orden: `portada`, "¿Quién fue?",
      "¿Qué hizo?", "¿Por qué es santo?", `datos` (fiesta, patrono, cómo se lo
-     reconoce), `curioso` (dato curioso), `fuentes`.
+     reconoce), `curioso` (dato curioso), `recomendacion` ("Para seguir
+     conociéndolo/a": un libro y, si hay, una película, documental o video sobre
+     el santo; solo obras verificadas que existan, con autor y año, y link si hay
+     uno confiable), `fuentes`.
+   - `adorno`: detalle que decora todas sus slides según su símbolo: "rosas",
+     "lirios", "estrellas" o "palmas" (por ejemplo, palmas para un mártir).
    - `imagen` en cada slide (menos portada y fuentes): un dibujo propio de
      `js/vinetas.js` que acompañe lo que cuenta esa slide, con un `pie` corto y fiel
      a los hechos. Ejemplo: `imagen: { dibujo: "calendario", datos: ["23|AGO"], pie: "Su fiesta" }`.

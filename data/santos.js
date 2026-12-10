@@ -16,10 +16,14 @@
     patrono     de qué es patrono/a, como texto corto
     lema        frase corta que va debajo del nombre en la figurita
     ilustracion cómo se dibuja la figurita (ver opciones en js/figurita.js)
-    slides      lista de diapositivas (entre 5 y 8)
+    slides      lista de diapositivas (entre 5 y 9)
     fuentes     de dónde salen los datos
 
-  Tipos de slide: "portada", "texto", "datos", "curioso", "fuentes".
+  Tipos de slide: "portada", "texto", "datos", "curioso", "recomendacion", "fuentes".
+  "recomendacion" lleva items: [{ tipo: "Libro"|"Película"|"Documental"|"Video",
+    titulo, autor, detalle, url (opcional) }]. Solo obras que existan de verdad.
+  adorno (en el santo, opcional): "rosas" | "lirios" | "estrellas" | "palmas".
+    Pone detalles en las esquinas de todas sus slides.
   Cada slide (menos portada y fuentes) puede llevar un dibujo propio:
     imagen: { dibujo: "ermita", pie: "texto corto debajo del dibujo" }
   Los dibujos disponibles y sus opciones están en js/vinetas.js.
@@ -54,6 +58,7 @@ window.ALBUM = {
       vida: "1586 – 1617",
       fiesta: "23 de agosto (30 de agosto en Perú y otros países de América)",
       patrono: "Perú, América y Filipinas",
+      adorno: "rosas",
       lema: "La primera santa nacida en América",
       ilustracion: {
         manto: "#1c1c1c",
@@ -127,6 +132,23 @@ window.ALBUM = {
             "Leyenda: en 1615 una flota enemiga amenazaba Lima. Se cuenta que las oraciones de Rosa trajeron un temporal que la dispersó, y desde entonces las tormentas de esos días llevan su nombre.",
             "La ciencia lo explica de otra manera: a fines de agosto, con la primavera, empieza a entrar más humedad y las tormentas se vuelven más probables. Pero no es fija: según registros que publicó el diario El Observador, entre 2001 y 2011 solo en 2010 llovió más de 50 milímetros en esos días, y en 2006 no hubo tormenta.",
             "Otra costumbre: en su santuario de Lima hay un pozo donde los fieles tiran cartas con sus pedidos. Hoy también se pueden mandar por el correo peruano."
+          ]
+        },
+        {
+          tipo: "recomendacion",
+          titulo: "Para seguir conociéndola",
+          items: [
+            { tipo: "Libro", titulo: "Rosa limensis. Mística, política e iconografía en torno a la patrona de América",
+              autor: "Ramón Mujica Pinilla (2001)",
+              detalle: "Un historiador peruano estudia su vida, su devoción y cómo la pintaron. Es de nivel académico, para quien quiera profundizar. Se puede leer gratis en internet.",
+              url: "https://books.openedition.org/cemca/2303" },
+            { tipo: "Película", titulo: "Rosa mística",
+              autor: "Augusto Tamayo (Perú, 2018), con Fiorella Peirano",
+              detalle: "Película de ficción que recorre momentos de su vida y su experiencia espiritual." },
+            { tipo: "Documental", titulo: "Una rosa para el mundo",
+              autor: "Luis Enrique Cam",
+              detalle: "Documental por los 400 años de su muerte, con historiadores y religiosas. Se presentó en la Filmoteca Vaticana.",
+              url: "https://www.aciprensa.com/noticias/121257/vaticano-presentan-documental-sobre-santa-rosa-de-lima" }
           ]
         },
         {

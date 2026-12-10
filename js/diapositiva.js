@@ -25,7 +25,7 @@
     const im = sl.imagen;
     if (!im) return "";
     const pie = im.pie ? `<figcaption>${esc(im.pie)}${im.url ? ` <a href="${esc(im.url)}" target="_blank" rel="noopener">Ver original</a>` : ""}</figcaption>` : "";
-    if (im.foto) return `<figure class="vineta pintura"><img src="${esc(im.foto)}" alt="${esc(im.alt || im.pie || "")}" loading="lazy">${pie}</figure>`;
+    if (im.foto) return `<figure class="vineta pintura"><img src="${esc(im.foto)}" alt="${esc(im.alt || im.pie || "")}" onerror="this.closest('figure').classList.add('sin-foto')">${pie}</figure>`;
     const svg = window.Vinetas ? Vinetas.dibujar(im, cat.color) : "";
     return svg ? `<figure class="vineta">${svg}${pie}</figure>` : "";
   };
@@ -33,6 +33,9 @@
     const f = figura(sl);
     return f ? `<div class="con-imagen">${html}${f}</div>` : html;
   };
+
+  const adorno = santo.adorno || "";
+  const sep = adorno && window.Vinetas ? Vinetas.separador(adorno) : "";
 
   function render(sl) {
     switch (sl.tipo) {
@@ -47,23 +50,32 @@
             <p class="fiesta-mini">Fiesta: ${esc(santo.fiesta || "")}</p>
           </div></div>`;
       case "datos":
-        return `<div class="slide-cuerpo">${conImagen(sl, `<div><h2>${esc(sl.titulo)}</h2><dl class="datos">
+        return `<div class="slide-cuerpo">${conImagen(sl, `<div><h2>${esc(sl.titulo)}</h2>${sep}<dl class="datos">
           ${(sl.datos || []).map(d => `<div><dt>${esc(d.etiqueta)}</dt><dd>${esc(d.valor)}</dd></div>`).join("")}
           </dl></div>`)}</div>`;
       case "curioso":
-        return `<div class="slide-cuerpo curioso">${conImagen(sl, `<div><p class="estrella">✦</p><h2>${esc(sl.titulo)}</h2>
+        return `<div class="slide-cuerpo curioso">${conImagen(sl, `<div><p class="estrella">✦</p><h2>${esc(sl.titulo)}</h2>${sep}
           ${(sl.parrafos || []).map(parrafo).join("")}</div>`)}</div>`;
+      case "recomendacion":
+        return `<div class="slide-cuerpo"><h2>${esc(sl.titulo || "Para seguir conociéndolo")}</h2>${sep}
+          ${(sl.parrafos || []).map(parrafo).join("")}
+          <ul class="recos">${(sl.items || []).map(it => `<li>
+            <span class="reco-icono">${window.Vinetas ? Vinetas.icono(it.tipo) : ""}</span>
+            <div><p class="reco-tipo">${esc(it.tipo)}</p>
+            <p class="reco-titulo">${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.titulo)}</a>` : esc(it.titulo)}</p>
+            ${it.autor ? `<p class="reco-autor">${esc(it.autor)}</p>` : ""}
+            ${it.detalle ? `<p class="reco-detalle">${esc(it.detalle)}</p>` : ""}</div></li>`).join("")}</ul></div>`;
       case "fuentes":
-        return `<div class="slide-cuerpo"><h2>${esc(sl.titulo || "Fuentes")}</h2>
+        return `<div class="slide-cuerpo"><h2>${esc(sl.titulo || "Fuentes")}</h2>${sep}
           <ul class="fuentes">${(santo.fuentes || []).map(f =>
             `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.texto)}</a></li>`).join("")}</ul>
-          <p class="nota">La figurita y los dibujos son propios, hechos por código. Cuando un dato es tradición o leyenda, se aclara.</p>
+          <p class="nota">La figurita y los dibujos son propios, hechos por código. Las pinturas antiguas son de dominio público y llevan su crédito. Cuando un dato es tradición o leyenda, se aclara.</p>
           <div class="cierre">
             ${siguiente ? `<a class="boton" href="santo.html?id=${encodeURIComponent(siguiente.id)}">Siguiente figurita: ${esc(siguiente.nombre)} →</a>` : ""}
             <a class="boton ${siguiente ? "secundario" : ""}" href="index.html">Volver al álbum</a>
           </div></div>`;
       default:
-        return `<div class="slide-cuerpo">${conImagen(sl, `<div><h2>${esc(sl.titulo)}</h2>${(sl.parrafos || []).map(parrafo).join("")}</div>`)}</div>`;
+        return `<div class="slide-cuerpo">${conImagen(sl, `<div><h2>${esc(sl.titulo)}</h2>${sep}${(sl.parrafos || []).map(parrafo).join("")}</div>`)}</div>`;
     }
   }
 
@@ -82,7 +94,7 @@
   function ir(i) {
     actual = Math.max(0, Math.min(slides.length - 1, i));
     slideEl.className = "slide entra";
-    slideEl.innerHTML = render(slides[actual]);
+    slideEl.innerHTML = render(slides[actual]) + (window.Vinetas && adorno ? Vinetas.adorno(adorno) + (slides[actual].tipo === "portada" ? Vinetas.petalos(adorno) : "") : "");
     void slideEl.offsetWidth;
     slideEl.className = "slide";
     document.getElementById("contador").textContent = `${actual + 1} / ${slides.length}`;
